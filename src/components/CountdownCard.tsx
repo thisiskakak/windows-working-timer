@@ -112,15 +112,16 @@ export const CountdownCard = ({
 
           {/* Large Digital Countdown Display */}
           <Box
-            sx={{
+            sx={(theme) => ({
               py: { xs: 3, md: 4 },
               px: 2,
               borderRadius: 3,
-              bgcolor: 'rgba(0, 0, 0, 0.4)',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.03)',
+              border: '1px solid',
+              borderColor: 'divider',
               textAlign: 'center',
               mb: 3
-            }}
+            })}
           >
             {config.isEnabled ? (
               <Stack
@@ -237,15 +238,15 @@ export const CountdownCard = ({
               <LinearProgress
                 variant='determinate'
                 value={Math.max(0, Math.min(100, 100 - countdown.percentRemaining))}
-                sx={{
+                sx={(theme) => ({
                   height: 8,
                   borderRadius: 4,
-                  bgcolor: 'rgba(255, 255, 255, 0.08)',
+                  bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
                   '& .MuiLinearProgress-bar': {
                     bgcolor: countdown.totalRemainingSeconds <= 900 ? 'error.main' : 'primary.main',
                     borderRadius: 4
                   }
-                }}
+                })}
               />
             </Stack>
           )}

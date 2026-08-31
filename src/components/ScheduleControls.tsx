@@ -148,20 +148,21 @@ export const ScheduleControls = ({
 
           {/* Sync to Windows CTA Bar */}
           <Box
-            sx={{
+            sx={(theme) => ({
               p: 2,
               borderRadius: 2.5,
-              bgcolor: 'rgba(0, 229, 255, 0.05)',
-              border: '1px solid rgba(0, 229, 255, 0.2)',
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 229, 255, 0.05)' : 'rgba(2, 132, 199, 0.05)',
+              border: '1px solid',
+              borderColor: theme.palette.mode === 'dark' ? 'rgba(0, 229, 255, 0.2)' : 'rgba(2, 132, 199, 0.25)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: 2
-            }}
+            })}
           >
             <Stack spacing={0.3}>
-              <Typography variant='subtitle2' sx={{ fontWeight: 700, color: 'primary.light' }}>
+              <Typography variant='subtitle2' sx={{ fontWeight: 700, color: 'primary.main' }}>
                 Sync with Windows Task Scheduler & Account Logon Restriction
               </Typography>
               <Typography variant='caption' sx={{ color: 'text.secondary' }}>
@@ -174,10 +175,12 @@ export const ScheduleControls = ({
               color='primary'
               startIcon={<WindowsIcon />}
               onClick={onOpenWindowsModal}
-              sx={{
-                boxShadow: '0 4px 14px 0 rgba(0, 229, 255, 0.35)',
+              sx={(theme) => ({
+                boxShadow: theme.palette.mode === 'dark'
+                  ? '0 4px 14px 0 rgba(0, 229, 255, 0.35)'
+                  : '0 4px 14px 0 rgba(2, 132, 199, 0.25)',
                 fontWeight: 700
-              }}
+              })}
             >
               Apply to Windows (1-Click)
             </Button>

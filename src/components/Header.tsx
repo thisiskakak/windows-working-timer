@@ -1,18 +1,21 @@
-// Displays top header with title, live current time, and active status badge
+// Displays top header with title, live current time, theme segmented toggle, and active status badge
 
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useEffect, useState } from 'react'
 
-import { PowerIcon, WindowsIcon } from './CommonIcons'
+import { useThemeMode } from '../hooks/useThemeMode'
+import { MoonIcon, PowerIcon, SunIcon, WindowsIcon } from './CommonIcons'
 
 interface HeaderProps {
   isEnabled: boolean
 }
 
 export const Header = ({ isEnabled }: HeaderProps) => {
+  const { mode, setThemeMode } = useThemeMode()
   const [currentTime, setCurrentTime] = useState<string>(() => {
     return new Date().toLocaleTimeString('en-US', {
       hour12: false,
@@ -56,16 +59,22 @@ export const Header = ({ isEnabled }: HeaderProps) => {
     >
       <Stack direction='row' spacing={1.5} sx={{ alignItems: 'center' }}>
         <Box
-          sx={{
+          sx={(theme) => ({
             width: 44,
             height: 44,
             borderRadius: 2.5,
-            bgcolor: isEnabled ? 'rgba(0, 229, 255, 0.12)' : 'rgba(255, 255, 255, 0.05)',
+            bgcolor: isEnabled
+              ? theme.palette.mode === 'dark'
+                ? 'rgba(0, 229, 255, 0.12)'
+                : 'rgba(2, 132, 199, 0.12)'
+              : theme.palette.mode === 'dark'
+                ? 'rgba(255, 255, 255, 0.05)'
+                : 'rgba(0, 0, 0, 0.04)',
             color: isEnabled ? 'primary.main' : 'text.secondary',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
-          }}
+          })}
         >
           <WindowsIcon sx={{ fontSize: 26 }} />
         </Box>
@@ -79,15 +88,17 @@ export const Header = ({ isEnabled }: HeaderProps) => {
         </Stack>
       </Stack>
 
-      <Stack direction='row' spacing={2} sx={{ alignItems: 'center' }}>
+      <Stack direction='row' spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
+        {/* Real-time digital clock */}
         <Box
-          sx={{
+          sx={(theme) => ({
             px: 2,
             py: 0.75,
             borderRadius: 2,
-            bgcolor: 'rgba(0, 0, 0, 0.3)',
-            border: '1px solid rgba(255, 255, 255, 0.05)'
-          }}
+            bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.04)',
+            border: '1px solid',
+            borderColor: 'divider'
+          })}
         >
           <Typography variant='caption' sx={{ color: 'text.secondary', display: 'block', fontSize: 10 }}>
             CURRENT TIME
@@ -97,6 +108,64 @@ export const Header = ({ isEnabled }: HeaderProps) => {
           </Typography>
         </Box>
 
+        {/* Theme Segmented Switch Pill */}
+        <Box
+          sx={(theme) => ({
+            display: 'flex',
+            alignItems: 'center',
+            p: '3px',
+            borderRadius: 2.5,
+            bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.04)',
+            border: '1px solid',
+            borderColor: 'divider',
+            gap: '3px'
+          })}
+        >
+          <Button
+            size='small'
+            onClick={() => setThemeMode('light')}
+            startIcon={<SunIcon sx={{ fontSize: 16 }} />}
+            sx={(theme) => ({
+              py: 0.5,
+              px: 1.5,
+              minWidth: 'auto',
+              borderRadius: 2,
+              fontSize: 12,
+              fontWeight: 700,
+              color: mode === 'light' ? '#FFFFFF' : 'text.secondary',
+              bgcolor: mode === 'light' ? 'primary.main' : 'transparent',
+              boxShadow: mode === 'light' ? '0 2px 8px rgba(2, 132, 199, 0.35)' : 'none',
+              '&:hover': {
+                bgcolor: mode === 'light' ? 'primary.main' : theme.palette.action.hover
+              }
+            })}
+          >
+            Light
+          </Button>
+          <Button
+            size='small'
+            onClick={() => setThemeMode('dark')}
+            startIcon={<MoonIcon sx={{ fontSize: 16 }} />}
+            sx={(theme) => ({
+              py: 0.5,
+              px: 1.5,
+              minWidth: 'auto',
+              borderRadius: 2,
+              fontSize: 12,
+              fontWeight: 700,
+              color: mode === 'dark' ? '#0A0E17' : 'text.secondary',
+              bgcolor: mode === 'dark' ? '#00E5FF' : 'transparent',
+              boxShadow: mode === 'dark' ? '0 2px 8px rgba(0, 229, 255, 0.35)' : 'none',
+              '&:hover': {
+                bgcolor: mode === 'dark' ? '#00E5FF' : theme.palette.action.hover
+              }
+            })}
+          >
+            Dark
+          </Button>
+        </Box>
+
+        {/* Master Timer Status Badge */}
         <Chip
           icon={<PowerIcon sx={{ fontSize: 18 }} />}
           label={isEnabled ? 'TIMER ACTIVE' : 'TIMER OFF'}
@@ -113,3 +182,5 @@ export const Header = ({ isEnabled }: HeaderProps) => {
     </Box>
   )
 }
+
+

@@ -98,7 +98,7 @@ const MainMenu = () => {
             <Typography variant='caption' sx={{ color: 'text.secondary' }}>
               🔒 100% Client-Side & Zero Server — All schedule configuration and audio data are stored locally in your browser.
             </Typography>
-            <Typography variant='caption' sx={{ color: 'rgba(255, 255, 255, 0.3)' }}>
+            <Typography variant='caption' sx={{ color: 'text.disabled' }}>
               Windows Working Timer v1.0.0
             </Typography>
           </Stack>

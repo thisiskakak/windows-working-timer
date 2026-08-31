@@ -1,16 +1,15 @@
-// Provides root application component with Material UI dark theme provider and routing
+// Provides root application component with theme provider, CSS baseline, and routing
 
 import CssBaseline from '@mui/material/CssBaseline'
-import { ThemeProvider } from '@mui/material/styles'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { routes } from 'routes'
 
-import { darkTheme } from './theme/darkTheme'
+import { ThemeProvider } from './theme/ThemeProvider'
 
 // Main root component rendering theme provider and route configuration
 const App = () => {
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeProvider>
       <CssBaseline />
       <BrowserRouter>
         <Routes>
@@ -24,3 +23,4 @@ const App = () => {
 }
 
 export default App
+

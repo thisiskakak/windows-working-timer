@@ -98,12 +98,13 @@ export const WindowsScriptModal = ({
 
           {/* Configuration Recap */}
           <Box
-            sx={{
+            sx={(theme) => ({
               p: 2,
               borderRadius: 2,
-              bgcolor: 'rgba(0, 0, 0, 0.3)',
-              border: '1px solid rgba(255, 255, 255, 0.05)'
-            }}
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.03)',
+              border: '1px solid',
+              borderColor: 'divider'
+            })}
           >
             <Typography variant='subtitle2' sx={{ color: 'primary.light', fontWeight: 700, mb: 1 }}>
               Configuration to be Applied:
