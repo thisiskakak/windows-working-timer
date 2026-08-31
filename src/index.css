@@ -6,13 +6,6 @@ body {
   margin: 0;
 }
 
-/* DISABLE BROWSER NATURE FEATURE */
 * {
-  -webkit-user-select: none;
-  user-select: none;
   -webkit-tap-highlight-color: transparent;
-}
-input, textarea, [contenteditable] {
-  -webkit-user-select: text;
-  user-select: text;
 }

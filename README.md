@@ -30,6 +30,13 @@ When we work or play on the computer, it is very easy to lose track of time—es
 
 ---
 
+## 📸 Screenshots
+
+![Image 1](public/images/Screenshot-1.png) 
+![Image 2](public/images/Screenshot-2.png)
+
+---
+
 ## ⚙️ How Does It Work?
 
 The app works in two helpful layers:
