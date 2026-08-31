@@ -3,12 +3,14 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
+import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { useEffect, useState } from 'react'
 
 import { useThemeMode } from '../hooks/useThemeMode'
-import { MoonIcon, PowerIcon, SunIcon, WindowsIcon } from './CommonIcons'
+import { GithubIcon, MoonIcon, PowerIcon, SunIcon, WindowsIcon } from './CommonIcons'
 
 interface HeaderProps {
   isEnabled: boolean
@@ -178,6 +180,35 @@ export const Header = ({ isEnabled }: HeaderProps) => {
             height: 36
           }}
         />
+
+        {/* GitHub Repository Link Button */}
+        <Tooltip title='View GitHub Repository' arrow>
+          <IconButton
+            component='a'
+            href='https://github.com/thisiskakak/windows-working-timer'
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label='GitHub Repository'
+            sx={(theme) => ({
+              width: 36,
+              height: 36,
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+              color: 'text.secondary',
+              bgcolor: theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.04)',
+              transition: 'all 0.2s ease-in-out',
+              '&:hover': {
+                bgcolor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+                color: 'primary.main',
+                borderColor: 'primary.main',
+                transform: 'translateY(-1px)'
+              }
+            })}
+          >
+            <GithubIcon sx={{ fontSize: 20 }} />
+          </IconButton>
+        </Tooltip>
       </Stack>
     </Box>
   )

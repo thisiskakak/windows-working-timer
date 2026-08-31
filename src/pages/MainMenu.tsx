@@ -94,13 +94,32 @@ const MainMenu = () => {
 
         {/* Footer info banner */}
         <Box sx={{ py: 3, textAlign: 'center' }}>
-          <Stack spacing={0.5} sx={{ alignItems: 'center' }}>
+          <Stack spacing={0.75} sx={{ alignItems: 'center' }}>
             <Typography variant='caption' sx={{ color: 'text.secondary' }}>
               🔒 100% Client-Side & Zero Server — All schedule configuration and audio data are stored locally in your browser.
             </Typography>
-            <Typography variant='caption' sx={{ color: 'text.disabled' }}>
-              Windows Working Timer v1.0.0
-            </Typography>
+            <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+              <Typography variant='caption' sx={{ color: 'text.disabled' }}>
+                Windows Working Timer v1.0.0
+              </Typography>
+              <Typography variant='caption' sx={{ color: 'text.disabled' }}>
+                •
+              </Typography>
+              <Typography
+                component='a'
+                href='https://github.com/thisiskakak/windows-working-timer'
+                target='_blank'
+                rel='noopener noreferrer'
+                variant='caption'
+                sx={{
+                  color: 'text.secondary',
+                  textDecoration: 'none',
+                  '&:hover': { color: 'primary.main', textDecoration: 'underline' }
+                }}
+              >
+                GitHub Repository
+              </Typography>
+            </Stack>
           </Stack>
         </Box>
       </Container>

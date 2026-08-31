@@ -2,6 +2,7 @@
   "name": "windows-working-timer",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://thisiskakak.github.io/windows-working-timer/",
   "type": "module",
   "scripts": {
     "dev": "vite",

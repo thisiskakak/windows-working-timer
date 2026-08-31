@@ -89,7 +89,7 @@ export const useTimer = ({ config, onTriggerAlarm }: UseTimerProps) => {
       try {
         new Notification(title, {
           body,
-          icon: '/app-icon.png',
+          icon: `${import.meta.env.BASE_URL}app-icon.png`,
           requireInteraction: true
         })
       } catch {

@@ -11,7 +11,7 @@ const App = () => {
   return (
     <ThemeProvider>
       <CssBaseline />
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           {routes.map(({ path, component: Component }) => (
             <Route key={path} path={path} element={<Component />} />
